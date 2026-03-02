@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -43,7 +44,7 @@ public class JournalController {
     @GetMapping("/journals/project/{projectId}")
     @Operation(summary = "Riwayat transaksi per proyek")
     public ResponseEntity<ApiResponse<Page<AdminProjectDto.JournalEntryResponse>>> getByProject(
-            @PathVariable UUID projectId, Pageable pageable) {
+            @PathVariable UUID projectId, @ParameterObject Pageable pageable) {
 
         return ResponseEntity.ok(ApiResponse.ok(journalService.getEntriesByProject(projectId, pageable)));
     }
@@ -95,7 +96,7 @@ public class JournalController {
         return ResponseEntity.ok(ApiResponse.ok(budgetService.getBudgetSummary(projectId)));
     }
 
-    // ===== HELPER =====
+    // HELPER
     private String getClientIp(HttpServletRequest request) {
         String xForwardedFor = request.getHeader("X-Forwarded-For");
         if (xForwardedFor != null && !xForwardedFor.isBlank()) {

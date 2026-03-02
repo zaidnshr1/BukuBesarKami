@@ -13,7 +13,7 @@ public final class AdminProjectDto {
 
     private AdminProjectDto() {}
 
-    // ===== JOURNAL ENTRY =====
+    // JOURNAL ENTRY
 
     public record JournalLineRequest(
             @NotNull UUID accountId,

@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -52,14 +53,14 @@ public class ReportController {
 
     @GetMapping("/audit-logs")
     @Operation(summary = "Seluruh aktivitas sistem")
-    public ResponseEntity<ApiResponse<Page<AuditLogService.AuditLogResponse>>> getAllAuditLogs(Pageable pageable) {
+    public ResponseEntity<ApiResponse<Page<AuditLogService.AuditLogResponse>>> getAllAuditLogs(@ParameterObject Pageable pageable) {
         return ResponseEntity.ok(ApiResponse.ok(auditLogService.getAllLogs(pageable)));
     }
 
     @GetMapping("/audit-logs/project/{projectId}")
     @Operation(summary = "Aktivitas per proyek")
     public ResponseEntity<ApiResponse<Page<AuditLogService.AuditLogResponse>>> getProjectAuditLogs(
-            @PathVariable UUID projectId, Pageable pageable) {
+            @PathVariable UUID projectId, @ParameterObject Pageable pageable) {
 
         return ResponseEntity.ok(ApiResponse.ok(auditLogService.getLogsByProject(projectId, pageable)));
     }
